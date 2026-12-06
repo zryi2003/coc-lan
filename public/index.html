@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>克苏鲁的呼唤 · 局域网跑团</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="join" class="overlay hidden">
+  <form id="joinform" class="card center">
+    <h2>加入调查</h2>
+    <p class="muted">输入你的昵称（不是角色名，角色名之后在车卡时再取）。</p>
+    <input id="joinname" maxlength="16" placeholder="昵称" autocomplete="off" required>
+    <button class="primary" type="submit">进入房间</button>
+  </form>
+</div>
+
+<div id="wizard" class="overlay hidden"></div>
+
+<header>
+  <div class="brand">克苏鲁的呼唤 <small>局域网</small></div>
+  <div class="status"><span id="who"></span><span id="conn" class="dot off" title="连接状态"></span></div>
+</header>
+<nav id="tabs"></nav>
+
+<main id="main">
+  <section id="p-game" class="panel">
+    <div id="log" class="log"></div>
+    <div id="typing" class="typing hidden">KP 正在思考…</div>
+    <div class="composer">
+      <div class="dicebar">
+        <button data-d="1d100">d100</button>
+        <button data-d="1d20">d20</button>
+        <button data-d="1d10">d10</button>
+        <button data-d="1d8">d8</button>
+        <button data-d="1d6">d6</button>
+        <button data-d="1d4">d4</button>
+        <input id="diceexpr" placeholder="如 2d6+1" autocomplete="off">
+        <button id="diceroll">掷</button>
+      </div>
+      <form id="chatform">
+        <textarea id="chatin" rows="1" placeholder="说话或描述你的行动…（// 开头 = 场外）"></textarea>
+        <button class="primary" type="submit">发送</button>
+      </form>
+    </div>
+  </section>
+  <section id="p-sheet" class="panel"></section>
+  <section id="p-party" class="panel"></section>
+  <section id="p-kp" class="panel"></section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="wizard.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
